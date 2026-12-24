@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { api } from "./api";
+import PasswordInput from "./PasswordInput";
 
 export default function AuthForm({ endpoint, title, fields, onDone, children }) {
   const [values, setValues] = useState({});
@@ -24,12 +25,20 @@ export default function AuthForm({ endpoint, title, fields, onDone, children }) 
         {fields.map(([name, label, type]) => (
           <label key={name}>
             {label}
-            <input
-              type={type}
-              required
-              value={values[name] ?? ""}
-              onChange={(e) => setValues({ ...values, [name]: e.target.value })}
-            />
+            {type === "password" ? (
+  <PasswordInput
+    required
+    value={values[name] ?? ""}
+    onChange={(e) => setValues({ ...values, [name]: e.target.value })}
+  />
+) : (
+  <input
+    type={type}
+    required
+    value={values[name] ?? ""}
+    onChange={(e) => setValues({ ...values, [name]: e.target.value })}
+  />
+)}
             {errors[name] && <span className="error">{errors[name].join(" ")}</span>}
           </label>
         ))}

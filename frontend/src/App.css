@@ -7,3 +7,10 @@ label { display: grid; gap: .35rem; font-weight: 600; }
 input { font: inherit; padding: .7rem; border: 1px solid #b9c4d8; border-radius: 6px; }
 button { font: inherit; font-weight: 600; padding: .75rem 1rem; border: 0; border-radius: 6px; background: #2f4fd0; color: #fff; cursor: pointer; }
 .error { color: #b3261e; font-weight: 400; margin: 0; }
+
+.password-box { position: relative; }
+.password-box input { width: 100%; box-sizing: border-box; padding-right: 48px; }
+.password-box .eye {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: auto; margin: 0; padding: 4px; background: none; border: none; cursor: pointer;
+}
